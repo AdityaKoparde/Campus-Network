@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+@theme {
+  /* Riso inks on a warm paper stock. */
+  --color-paper: #f4efe2;
+  --color-paper-2: #eae3d1;
+  --color-paper-3: #dcd3ba;
+  --color-ink: #16150e;
+  --color-ink-soft: #524d39;
+  --color-ink-faint: #625d4b;
+  --color-indigo: #241f9c;
+  --color-indigo-deep: #131067;
+  --color-highlight: #e9ff34;
+  --color-riso-red: #c3390f;
+  --color-riso-pink: #f5a8b5;
+
+  --font-display: var(--font-shrikhand), Georgia, serif;
+  --font-body: var(--font-barlow), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  --radius-note: 2px;
+
+  --shadow-paper: 4px 4px 0 rgba(22, 21, 14, 1);
+  --shadow-paper-sm: 2px 2px 0 rgba(22, 21, 14, 1);
+  --shadow-paper-indigo: 4px 4px 0 rgba(36, 31, 156, 1);
+
+  --ease-riso: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  /* A single flat paper tone under the grain, no gradient washes. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(
+        118deg,
+        rgba(22, 21, 14, 0.022) 0px,
+        rgba(22, 21, 14, 0.022) 1px,
+        transparent 1px,
+        transparent 7px
+      ),
+      repeating-linear-gradient(
+        28deg,
+        rgba(36, 31, 156, 0.016) 0px,
+        rgba(36, 31, 156, 0.016) 1px,
+        transparent 1px,
+        transparent 9px
+      );
+  }
+
+  body > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* A frozen, half-scrolled ticker reads as broken. Stop it at the start
+       and let people scroll the strip themselves. */
+    .ticker {
+      overflow-x: auto !important;
+      scrollbar-width: none;
+    }
+
+    .ticker::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ticker-track {
+      animation: none !important;
+      transform: none !important;
+      width: max-content !important;
+    }
+
+    .ticker-dup {
+      display: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Photocopier grain, laid over the whole page. */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  .halftone {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-indigo) 34%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 6px 6px;
+  }
+
+  .halftone-red {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-riso-red) 40%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 7px 7px;
+  }
+
+  /* A sheet of paper with a torn bottom edge. */
+  .torn {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 9px),
+      96% 100%,
+      92% calc(100% - 7px),
+      87% calc(100% - 2px),
+      83% calc(100% - 10px),
+      78% 100%,
+      74% calc(100% - 5px),
+      69% calc(100% - 11px),
+      64% calc(100% - 1px),
+      59% calc(100% - 8px),
+      54% 100%,
+      49% calc(100% - 4px),
+      44% calc(100% - 9px),
+      39% 100%,
+      34% calc(100% - 6px),
+      29% calc(100% - 11px),
+      24% calc(100% - 2px),
+      19% 100%,
+      14% calc(100% - 8px),
+      9% calc(100% - 3px),
+      5% calc(100% - 10px),
+      0 100%
+    );
+  }
+
+  /* Hard offset print for cards, not a soft drop shadow. */
+  .paper-stack {
+    box-shadow: var(--shadow-paper);
+  }
+
+  .paper-stack-sm {
+    box-shadow: var(--shadow-paper-sm);
+  }
+
+  /* Riso misregistration: the highlight plate sitting slightly off the ink. */
+  .misreg {
+    text-shadow: 0.055em 0.045em 0 var(--color-highlight);
+  }
+
+  .misreg-dark {
+    text-shadow: 0.05em 0.04em 0 var(--color-indigo);
+  }
+
+  /* A strip of tape holding a note to the board. */
+  .tape {
+    position: absolute;
+    height: 18px;
+    width: 74px;
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--color-highlight) 44%, transparent),
+      color-mix(in srgb, var(--color-paper-3) 62%, transparent) 70%
+    );
+    border-left: 1px dashed color-mix(in srgb, var(--color-ink) 22%, transparent);
+    border-right: 1px dashed color-mix(in srgb, var(--color-ink) 22%, transparent);
+    box-shadow: 0 1px 1px rgba(23, 22, 15, 0.12);
+  }
+
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid currentColor;
+    padding: 0.1rem 0.45rem 0.05rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.35;
+  }
+
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      color-mix(in srgb, var(--color-ink) 12%, transparent) 31px,
+      color-mix(in srgb, var(--color-ink) 12%, transparent) 32px
+    );
+  }
+
+  .marker-underline {
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-highlight) 88%, transparent) 0,
+      color-mix(in srgb, var(--color-highlight) 88%, transparent) 0.28em,
+      transparent 0.28em
+    );
+  }
+
+  .link-mark {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, var(--color-indigo) 38%, transparent);
+  }
+
+  .link-mark:hover {
+    text-decoration-color: var(--color-riso-red);
+    background: color-mix(in srgb, var(--color-highlight) 46%, transparent);
+  }
+
+  /* One orchestrated page-load reveal, not a per-card cascade. */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .rise-2 {
+    animation: rise 0.7s 0.09s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px) rotate(var(--tilt, 0deg));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(var(--tilt, 0deg));
+    }
+  }
+
+  .pin-drop {
+    animation: pin-drop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+
+  @keyframes pin-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) rotate(-6deg) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(-6deg) scale(1);
+    }
+  }
+
+  /* Campus ticker under the masthead. */
+  .ticker-track {
+    animation: ticker 42s linear infinite;
+  }
+
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes ticker {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Radix overlays and panels. */
+  .dialog-overlay[data-state="open"] {
+    animation: overlay-in 180ms ease-out both;
+  }
+
+  .dialog-overlay[data-state="closed"] {
+    animation: overlay-out 140ms ease-in both;
+  }
+
+  .dialog-content[data-state="open"] {
+    animation: dialog-in 220ms var(--ease-riso) both;
+  }
+
+  .dialog-content[data-state="closed"] {
+    animation: dialog-out 150ms ease-in both;
+  }
+
+  .menu-content[data-state="open"] {
+    animation: menu-in 160ms var(--ease-riso) both;
+  }
+
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes overlay-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  @keyframes dialog-out {
+    from {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.985);
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* The printed QR receipt. */
+  .qr-frame {
+    background-image:
+      linear-gradient(var(--color-ink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-ink) 1px, transparent 1px);
+    background-size: 10px 10px;
+    background-position: -1px -1px;
+    background-color: var(--color-paper);
+  }
+
+  .hairline {
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  }
+}
