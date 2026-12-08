@@ -415,7 +415,6 @@ Issues and pull requests are welcome.
 3. Before opening a pull request, run `npm run typecheck` and `npm run build`.
 4. If you change the schema, keep `supabase/schema.sql` idempotent and update the course
    insert when you touch `COURSES` in `lib/site.ts`.
-5. Never commit `.env.local`, keys or build output.
 
 For a UI change, a screenshot in the pull request is appreciated. For a schema change,
 say which policies or triggers changed and why.
