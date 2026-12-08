@@ -17,7 +17,7 @@ export function Field({
   children: ReactNode;
 }) {
   return (
-    <div className={cn("space-y-2", className)}>
+    <div className={cn("min-w-0 space-y-2", className)}>
       <div className="flex items-baseline justify-between gap-3">
         <label
           htmlFor={htmlFor}

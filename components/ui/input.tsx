@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes 
 import { cn } from "@/lib/utils";
 
 export const controlStyles =
-  "w-full border-2 border-ink/25 bg-paper px-3 py-2.5 text-[17px] text-ink placeholder:text-ink-faint transition-colors focus:border-indigo focus:outline-none";
+  "w-full min-w-0 border-2 border-ink/25 bg-paper px-3 py-2.5 text-[17px] text-ink placeholder:text-ink-faint transition-colors focus:border-indigo focus:outline-none";
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(controlStyles, className)} {...props} />;

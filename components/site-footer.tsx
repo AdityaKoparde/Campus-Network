@@ -20,16 +20,16 @@ export function SiteFooter() {
 
         <div className="font-mono text-[13.5px] uppercase leading-loose tracking-[0.1em]">
           <p className="mb-2 text-[12px] tracking-[0.2em] text-paper/50">the board</p>
-          <Link href="/browse" className="block text-paper/80 hover:text-highlight">
+          <Link href="/browse" className="block py-1.5 text-paper/80 hover:text-highlight">
             Open doubts
           </Link>
-          <Link href="/helpers" className="block text-paper/80 hover:text-highlight">
+          <Link href="/helpers" className="block py-1.5 text-paper/80 hover:text-highlight">
             Who&apos;s free
           </Link>
-          <Link href="/courses" className="block text-paper/80 hover:text-highlight">
+          <Link href="/courses" className="block py-1.5 text-paper/80 hover:text-highlight">
             Courses
           </Link>
-          <Link href="/new" className="block text-paper/80 hover:text-highlight">
+          <Link href="/new" className="block py-1.5 text-paper/80 hover:text-highlight">
             Pin a doubt
           </Link>
         </div>
