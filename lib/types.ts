@@ -166,7 +166,7 @@ export type StoreValue = {
   notifications: Notification[];
   signInDemo: (handle: string) => void;
   signOut: () => Promise<void> | void;
-  sendMagicLink: (email: string) => Promise<{ ok: boolean; message: string }>;
+  sendMagicLink: (email: string, next?: string) => Promise<{ ok: boolean; message: string }>;
   createProfile: (input: NewProfileInput) => Promise<{ ok: boolean; message?: string }>;
   postRequest: (input: NewRequestInput) => Promise<HelpRequest>;
   claimRequest: (requestId: string, message: string) => Promise<void>;
