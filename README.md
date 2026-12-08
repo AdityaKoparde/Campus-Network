@@ -7,6 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres_·_Auth_·_Storage-3FCF8E?logo=supabase&logoColor=white)
+![No payment gateway](https://img.shields.io/badge/payments-none_by_design-1E1E1E)
 
 Campus Network is a small, self-hostable web app for one campus at a time. A student
 pins a ticket with a photo of the actual paper; a classmate from the same college raises
@@ -48,13 +49,15 @@ reliable, and a payment arranged by screenshot.
 Campus Network gives it a board: one ticket per ask, one photo of the paper, a private
 thread for the details, and a public record of who showed up.
 
-Two deliberate design decisions:
+Three deliberate design decisions:
 
 - **No payment gateway.** No wallet, no checkout, no commission. The site never touches
   money and never generates a QR code — if a UPI transfer is involved, the helper shares
   their own UPI ID or a screenshot of the QR already in their own payments app.
 - **Same college first.** In-person work is visible only inside your college. Soft-copy
   ("online") work is visible across every college on the board.
+- **Empty on purpose.** A fresh install has zero students, tickets, threads and reviews.
+  The only seeded data is the university's published subject list.
 
 ---
 
@@ -80,13 +83,22 @@ Two deliberate design decisions:
 
 **Under the hood**
 
-- Server-side email magic-link sign-in (no passwords) with a PKCE callback route.
+- Server-side email magic-link sign-in (no passwords) with a PKCE callback route, plus
+  optional Google One Tap with nonce-checked ID tokens.
 - Row Level Security on every table: reads are public to signed-in students, writes are
   scoped to the owner or the two thread participants.
 - Realtime updates on messages, hands and notifications.
 - Private storage buckets with MIME and size allow-lists — no public file URLs.
 - A localStorage-backed fallback store so the whole app is clickable before any backend
   exists.
+
+<!--
+Screenshots go here. Add them to docs/screenshots/ and use a table:
+
+| Landing | Board | Ticket + thread |
+| --- | --- | --- |
+| ![Landing](docs/screenshots/landing.png) | ![Board](docs/screenshots/browse.png) | ![Ticket](docs/screenshots/ticket.png) |
+-->
 
 ---
 
@@ -188,16 +200,56 @@ publications and the course catalogue. Re-running it is safe.
 The default Supabase mail sender is rate-limited and meant for testing. Configure SMTP
 before opening the board to a real campus, or magic links will arrive late or not at all.
 
+### Google One Tap (optional)
+
+Email links work without any of this. To also show "Continue with Google":
+
+1. Google Cloud Console → **APIs & Services → Credentials → Create client ID → Web
+   application**. Add `http://localhost:3000` and your production origin under
+   **Authorized JavaScript origins**.
+2. Under **Authorized redirect URIs** add the callback URL shown on
+   **Supabase → Authentication → Providers → Google**, which looks like
+   `https://<project-ref>.supabase.co/auth/v1/callback`.
+3. Paste that client's **Client ID** and **Client secret** into the Google provider in
+   Supabase and enable it.
+4. Put the same client ID in `NEXT_PUBLIC_GOOGLE_CLIENT_ID` locally and in Vercel.
+
+`components/google-one-tap.tsx` renders Google's own prompt and button on `/signin` and
+hands the resulting ID token to `supabase.auth.signInWithIdToken`. Every attempt uses a
+fresh nonce: Google is given its SHA-256 hex, Supabase is given the raw value, and Auth
+rejects the token if the two do not match. With the variable empty, the component, its
+script and the Google entries in the Content-Security-Policy are all switched off.
+
+### OAuth server (optional)
+
+If you switch on **Authentication → OAuth Server** so other apps can sign students in
+with their Campus Network account, Supabase needs an authorization screen. This
+repository implements one at `/oauth/consent`, the default authorization path:
+
+- It requires a session; signed-out visitors go to `/signin` with the request preserved
+  in a same-site `next` parameter.
+- It shows the requesting app, your account, that app's registered redirect URI and the
+  scopes it asked for, then approves or denies through
+  `supabase.auth.oauth.approveAuthorization` / `denyAuthorization`.
+- The redirect after a decision is returned by Supabase Auth, never read from the query
+  string, so the page cannot be pointed at another site.
+
+Register the third-party app under **Authentication → OAuth Apps** with exact callback
+URLs — OAuth client redirect URIs do not accept wildcards. If you do not intend to be an
+identity provider for other apps, leave the OAuth Server toggle off: it is unrelated to
+Google sign-in.
+
 ---
 
 ## Environment variables
 
-Exactly two, both public by design and both read at build time:
+Two required for Supabase mode, both public and read at build time, plus one optional:
 
 | Variable | Example | Where to find it |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://abcdefghijkl.supabase.co` | Supabase → Project Settings → API |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `eyJhbGciOi…` (anon public) | Supabase → Project Settings → API |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` *(optional)* | `1234-abc.apps.googleusercontent.com` | Google Cloud Console → Credentials |
 
 Never add `SUPABASE_SERVICE_ROLE_KEY`, the database password or a JWT secret — nothing
 in this app reads them, and the service role bypasses RLS. The anon key is protected by
@@ -271,10 +323,12 @@ app/
   helpers/                 browse students who can help
   courses/                 subject catalogue grouped by department, with live counts
   profile/[handle]/        a student's campus card, subjects and reviews
-  signin/                  email magic-link sign-in
+  signin/                  magic-link sign-in and Google One Tap
   auth/callback/           PKCE / token-hash exchange, relative redirects
+  oauth/consent/           consent screen for the Supabase OAuth server
   globals.css              risograph design tokens, grain, tape, halftone
 components/
+  google-one-tap.tsx       Google One Tap prompt and button, nonce-checked ID tokens
   subject-picker.tsx       searchable VTU subject combobox
   chat-panel.tsx           private thread with image attachments (signed URLs)
   upi-pay.tsx              UPI ID card and payment instructions
@@ -319,7 +373,12 @@ React.
 - **UPI IDs.** A VPA is payment data. The column is revoked from reads and exposed one
   value at a time by `public.student_upi(id)`, which answers only for your own card or
   for the other side of an accepted ticket.
-- **Transport.** CSP with `frame-ancestors 'none'` and a Supabase-only `connect-src`,
+- **OAuth consent.** `/oauth/consent` requires a session and sends signed-out visitors
+  through `/signin` with a same-site `next` path. The decision is recorded by Supabase
+  Auth and the final redirect is the client's registered URI, so the query string can
+  never choose the destination.
+- **Transport.** CSP with `frame-ancestors 'none'` and a Supabase-only `connect-src`
+  (plus `accounts.google.com` only when Google sign-in is configured),
   HSTS, `X-Frame-Options: DENY`, `nosniff`, strict-origin referrer policy and a
   restrictive permissions policy, all set in `next.config.ts`.
 
@@ -365,9 +424,7 @@ say which policies or triggers changed and why.
 
 ## License
 
-No license has been chosen for this repository yet, so all rights are reserved by
-default. If you intend to accept contributions or let others reuse the code, add a
-`LICENSE` file (MIT is the usual choice for a project like this) and update this section.
+[MIT](LICENSE) © Aditya Koparde.
 
 ---
 
