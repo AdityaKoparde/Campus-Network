@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { GoogleOneTap } from "@/components/google-one-tap";
+import { GoogleSignIn } from "@/components/google-sign-in";
 import { ProfileForm } from "@/components/profile-form";
 import { Avatar, Sheet, Stamp } from "@/components/paper";
 import { Button, buttonStyles } from "@/components/ui/button";
@@ -11,6 +11,11 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useStore } from "@/lib/store";
 import { shortCollege } from "@/lib/utils";
+
+const SIGNIN_ERRORS: Record<string, string> = {
+  link: "That link was already used, has expired, or was opened in a different browser. Ask for a fresh one — or continue with Google.",
+  oauth: "Google sign-in stopped before it finished. Try once more.",
+};
 
 export default function SignInPage() {
   const router = useRouter();
@@ -23,14 +28,17 @@ export default function SignInPage() {
   // Where to go after signing in, handed over by pages that need a session —
   // the OAuth consent screen, mostly. Same-site paths only.
   const [nextPath, setNextPath] = useState<string | null>(null);
-
-  const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+  // Explains a link that came back without a session instead of silently
+  // showing the same sign-in form again.
+  const [signInError, setSignInError] = useState<string | null>(null);
 
   useEffect(() => {
-    const raw = new URLSearchParams(window.location.search).get("next");
-    if (!raw) return;
-    if (!raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) return;
-    setNextPath(raw);
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get("next");
+    if (raw && raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\")) {
+      setNextPath(raw);
+    }
+    setSignInError(SIGNIN_ERRORS[params.get("error") ?? ""] ?? null);
   }, []);
 
   useEffect(() => {
@@ -185,14 +193,18 @@ export default function SignInPage() {
             </>
           ) : (
             <Sheet className="border-2 border-ink px-4 py-5 sm:px-6">
-              {googleClientId ? (
-                <div className="mb-5 border-b border-dashed border-ink/25 pb-5">
-                  <GoogleOneTap clientId={googleClientId} next={nextPath ?? undefined} />
-                  <p className="mt-3 text-center font-mono text-[13px] uppercase tracking-[0.09em] text-ink-faint">
-                    or use your college email
-                  </p>
-                </div>
+              {signInError ? (
+                <p className="mb-4 border-l-2 border-riso-red pl-3 font-mono text-[13.5px] uppercase leading-relaxed tracking-[0.08em] text-riso-red">
+                  {signInError}
+                </p>
               ) : null}
+
+              <div className="mb-5 border-b border-dashed border-ink/25 pb-5">
+                <GoogleSignIn next={nextPath ?? undefined} />
+                <p className="mt-3 text-center font-mono text-[13px] uppercase tracking-[0.09em] text-ink-faint">
+                  or use your college email
+                </p>
+              </div>
 
               <h2 className="font-display text-[29px] leading-none text-ink">Email me a link</h2>
               <p className="mt-2 max-w-[46ch] text-[17.5px] leading-relaxed text-ink-soft">
