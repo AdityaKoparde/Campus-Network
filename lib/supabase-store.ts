@@ -355,10 +355,15 @@ export function useSupabaseStore(): StoreValue {
   }, [client, refresh]);
 
   const sendMagicLink = useCallback(
-    async (email: string) => {
+    async (email: string, next?: string) => {
+      // Same-site paths only: the value comes from the URL, so it must never be
+      // able to point the callback at another origin.
+      const destination = next && next.startsWith("/") && !next.startsWith("//") ? next : "/signin";
       const { error } = await client.auth.signInWithOtp({
         email: email.trim(),
-        options: { emailRedirectTo: `${window.location.origin}/signin` },
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(destination)}`,
+        },
       });
       if (error) return { ok: false, message: error.message };
       return { ok: true, message: "Check your college inbox — the link is on its way." };
