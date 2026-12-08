@@ -69,7 +69,7 @@ export function ReviewForm({
                 aria-pressed={rating === mark}
                 onClick={() => setRating(mark)}
                 className={cn(
-                  "h-9 w-9 border-2 font-mono text-xs font-bold transition-colors",
+                  "h-10 w-10 border-2 font-mono text-xs font-bold transition-colors sm:h-9 sm:w-9",
                   mark <= rating
                     ? "border-ink bg-ink text-paper"
                     : "border-ink/30 text-ink-soft hover:border-ink",

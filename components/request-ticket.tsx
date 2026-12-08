@@ -42,7 +42,7 @@ export function RequestTicket({
           </span>
         </div>
 
-        <h3 className="mt-3 max-w-[46ch] font-display text-[22px] leading-[1.12] text-ink group-hover:text-indigo">
+        <h3 className="mt-3 max-w-[46ch] break-words font-display text-[22px] leading-[1.12] text-ink group-hover:text-indigo">
           {request.subject}
         </h3>
 
