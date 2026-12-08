@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { GoogleOneTap } from "@/components/google-one-tap";
 import { ProfileForm } from "@/components/profile-form";
 import { Avatar, Sheet, Stamp } from "@/components/paper";
 import { Button, buttonStyles } from "@/components/ui/button";
@@ -19,10 +20,28 @@ export default function SignInPage() {
   const [email, setEmail] = useState("");
   const [linkState, setLinkState] = useState<{ ok: boolean; message: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  // Where to go after signing in, handed over by pages that need a session —
+  // the OAuth consent screen, mostly. Same-site paths only.
+  const [nextPath, setNextPath] = useState<string | null>(null);
+
+  const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("next");
+    if (!raw) return;
+    if (!raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) return;
+    setNextPath(raw);
+  }, []);
+
+  useEffect(() => {
+    if (!me || !nextPath) return;
+    if (`${window.location.pathname}${window.location.search}` === nextPath) return;
+    router.replace(nextPath);
+  }, [me, nextPath, router]);
 
   const requestLink = async () => {
     setBusy(true);
-    const result = await sendMagicLink(email);
+    const result = await sendMagicLink(email, nextPath ?? undefined);
     setLinkState(result);
     setBusy(false);
   };
@@ -166,6 +185,15 @@ export default function SignInPage() {
             </>
           ) : (
             <Sheet className="border-2 border-ink px-4 py-5 sm:px-6">
+              {googleClientId ? (
+                <div className="mb-5 border-b border-dashed border-ink/25 pb-5">
+                  <GoogleOneTap clientId={googleClientId} next={nextPath ?? undefined} />
+                  <p className="mt-3 text-center font-mono text-[13px] uppercase tracking-[0.09em] text-ink-faint">
+                    or use your college email
+                  </p>
+                </div>
+              ) : null}
+
               <h2 className="font-display text-[29px] leading-none text-ink">Email me a link</h2>
               <p className="mt-2 max-w-[46ch] text-[17.5px] leading-relaxed text-ink-soft">
                 Use the address you actually check. The link signs you in — there is no password to
