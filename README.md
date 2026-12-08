@@ -7,7 +7,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres_·_Auth_·_Storage-3FCF8E?logo=supabase&logoColor=white)
-![No payment gateway](https://img.shields.io/badge/payments-none_by_design-1E1E1E)
 
 Campus Network is a small, self-hostable web app for one campus at a time. A student
 pins a ticket with a photo of the actual paper; a classmate from the same college raises
@@ -49,15 +48,13 @@ reliable, and a payment arranged by screenshot.
 Campus Network gives it a board: one ticket per ask, one photo of the paper, a private
 thread for the details, and a public record of who showed up.
 
-Three deliberate design decisions:
+Two deliberate design decisions:
 
 - **No payment gateway.** No wallet, no checkout, no commission. The site never touches
   money and never generates a QR code — if a UPI transfer is involved, the helper shares
   their own UPI ID or a screenshot of the QR already in their own payments app.
 - **Same college first.** In-person work is visible only inside your college. Soft-copy
   ("online") work is visible across every college on the board.
-- **Empty on purpose.** A fresh install has zero students, tickets, threads and reviews.
-  The only seeded data is the university's published subject list.
 
 ---
 
@@ -90,14 +87,6 @@ Three deliberate design decisions:
 - Private storage buckets with MIME and size allow-lists — no public file URLs.
 - A localStorage-backed fallback store so the whole app is clickable before any backend
   exists.
-
-<!--
-Screenshots go here. Add them to docs/screenshots/ and use a table:
-
-| Landing | Board | Ticket + thread |
-| --- | --- | --- |
-| ![Landing](docs/screenshots/landing.png) | ![Board](docs/screenshots/browse.png) | ![Ticket](docs/screenshots/ticket.png) |
--->
 
 ---
 
