@@ -68,17 +68,22 @@ export function SiteHeader() {
         <span className="w-1/3 bg-riso-red" />
       </div>
 
-      <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center gap-3 px-4 py-2 sm:gap-4 sm:px-5">
-        <Link href="/" className="group flex items-center gap-3">
+      <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center gap-2 px-3 py-2 sm:gap-4 sm:px-5">
+        <Link
+          href="/"
+          aria-label={`${SITE.name} — home`}
+          className="group flex min-w-0 items-center gap-2 sm:gap-3"
+        >
           <span
             aria-hidden
-            className="flex h-9 w-9 rotate-[-6deg] items-center justify-center border-2 border-ink bg-highlight font-display text-sm leading-none text-ink shadow-[2px_2px_0_var(--color-ink)] transition-transform group-hover:rotate-0"
+            className="flex h-8 w-8 shrink-0 rotate-[-6deg] items-center justify-center border-2 border-ink bg-highlight font-display text-[13px] leading-none text-ink shadow-[2px_2px_0_var(--color-ink)] transition-transform group-hover:rotate-0 sm:h-9 sm:w-9 sm:text-sm"
           >
             CN
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="whitespace-nowrap font-display text-[19px] tracking-tight text-ink group-hover:text-indigo sm:text-[24px]">
-              {SITE.name}
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="truncate font-display text-[17px] tracking-tight text-ink group-hover:text-indigo sm:text-[24px]">
+              <span className="min-[400px]:hidden">Campus</span>
+              <span className="hidden min-[400px]:inline">{SITE.name}</span>
             </span>
             <span className="mt-1 hidden font-mono text-[12px] uppercase tracking-[0.18em] text-ink-soft sm:block">
               notes · doubts · deadlines
@@ -107,7 +112,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2.5 md:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5 md:ml-0">
           {!ready ? (
             <span className="font-mono text-[12.5px] uppercase tracking-[0.12em] text-ink-faint">
               loading
@@ -118,7 +123,7 @@ export function SiteHeader() {
                 <Link
                   href="/dashboard"
                   aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
-                  className="relative flex h-9 w-9 items-center justify-center border-2 border-ink/25 text-ink transition-colors hover:border-ink hover:bg-paper-2"
+                  className="relative flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink/25 text-ink transition-colors hover:border-ink hover:bg-paper-2 sm:h-9 sm:w-9"
                 >
                   <Bell aria-hidden className="h-4 w-4" strokeWidth={2.5} />
                   {unread > 0 ? (
@@ -176,7 +181,14 @@ export function SiteHeader() {
               </DropdownMenu>
             </>
           ) : (
-            <Link href="/signin" className={buttonStyles({ variant: "ink", size: "sm" })}>
+            <Link
+              href="/signin"
+              className={buttonStyles({
+                variant: "ink",
+                size: "sm",
+                className: "h-10 px-2.5 text-[12px] sm:h-auto sm:px-3 sm:text-[13px]",
+              })}
+            >
               Sign in
             </Link>
           )}
@@ -186,7 +198,7 @@ export function SiteHeader() {
               <button
                 type="button"
                 aria-label="Open the menu"
-                className="flex h-9 w-9 items-center justify-center border-2 border-ink text-ink md:hidden"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-ink text-ink sm:h-10 sm:w-10 md:hidden"
               >
                 <Menu aria-hidden className="h-4 w-4" strokeWidth={2.5} />
               </button>
