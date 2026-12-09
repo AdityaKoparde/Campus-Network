@@ -91,7 +91,7 @@ export default function RequestPage() {
       <div className="flex flex-wrap items-center gap-3">
         <Link
           href="/browse"
-          className="font-mono text-[12.5px] uppercase tracking-[0.12em] text-ink-soft hover:text-ink"
+          className="inline-flex min-h-10 items-center font-mono text-[12.5px] uppercase tracking-[0.12em] text-ink-soft hover:text-ink"
         >
           ← the board
         </Link>
@@ -112,7 +112,7 @@ export default function RequestPage() {
         {request.status === "done" ? <Stamp tone="indigo">settled</Stamp> : null}
       </div>
 
-      <h1 className="mt-4 max-w-[26ch] font-display text-[38px] leading-[1.02] text-ink sm:text-[54px]">
+      <h1 className="mt-4 max-w-[26ch] break-words font-display text-[38px] leading-[1.02] text-ink sm:text-[54px]">
         {request.subject}
       </h1>
 
@@ -120,7 +120,7 @@ export default function RequestPage() {
         <div className="space-y-6">
           <Sheet className="px-4 py-5 sm:px-6">
             <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-ink-faint">the brief</p>
-            <p className="mt-3 max-w-[62ch] whitespace-pre-wrap text-[17.5px] leading-[1.7] text-ink">
+            <p className="mt-3 max-w-[62ch] whitespace-pre-wrap break-words text-[17.5px] leading-[1.7] text-ink">
               {request.notes || "No extra notes on this one. Ask the poster in the thread."}
             </p>
 
@@ -209,7 +209,7 @@ export default function RequestPage() {
                                   : "no marks yet"}
                               </span>
                             </div>
-                            <p className="mt-2 max-w-[56ch] text-[16.5px] leading-relaxed text-ink-soft">
+                            <p className="mt-2 max-w-[56ch] break-words text-[16.5px] leading-relaxed text-ink-soft">
                               {claim.message || "Raised a hand without a note."}
                             </p>
                           </div>
