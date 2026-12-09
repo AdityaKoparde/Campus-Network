@@ -14,7 +14,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { SITE } from "@/lib/site";
+import { BUG_MAILTO, SITE } from "@/lib/site";
 import { useMyNotifications, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Avatar } from "./paper";
@@ -228,6 +228,12 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </nav>
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-dashed border-ink/25 pt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-ink-soft">
+                <span>Something broken?</span>
+                <a href={BUG_MAILTO} className="underline decoration-dotted underline-offset-4 hover:text-ink">
+                  Report a bug
+                </a>
+              </div>
               <div className="mt-3 border-t border-dashed border-ink/25 pt-3">
                 {me ? (
                   <Link
