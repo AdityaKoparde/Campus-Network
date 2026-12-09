@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres_·_Auth_·_Storage-3FCF8E?logo=supabase&logoColor=white)
-![No payment gateway](https://img.shields.io/badge/payments-none_by_design-1E1E1E)
+
 
 Campus Network is a small, self-hostable web app for one campus at a time. A student
 pins a ticket with a photo of the actual paper; a classmate from the same college raises
