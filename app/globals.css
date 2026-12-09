@@ -365,36 +365,43 @@
     }
   }
 
+  /* These panels are centred (and positioned, for the Radix menu) with the
+     `translate`/`transform` properties on the element itself. Animating
+     `transform` here would replace that positioning and, with fill-mode `both`,
+     leave the panel off-centre for good — so only `scale`/`translate` are
+     animated. */
   @keyframes dialog-in {
     from {
       opacity: 0;
-      transform: translate(-50%, -48%) scale(0.985);
+      scale: 0.985;
     }
     to {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
+      scale: 1;
     }
   }
 
   @keyframes dialog-out {
     from {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
+      scale: 1;
     }
     to {
       opacity: 0;
-      transform: translate(-50%, -48%) scale(0.985);
+      scale: 0.985;
     }
   }
 
   @keyframes menu-in {
     from {
       opacity: 0;
-      transform: translateY(-4px) scale(0.985);
+      translate: 0 -4px;
+      scale: 0.985;
     }
     to {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      translate: 0 0;
+      scale: 1;
     }
   }
 
