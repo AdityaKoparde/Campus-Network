@@ -185,7 +185,9 @@ export function ChatPanel({ requestId }: { requestId: string }) {
                     </p>
                   )
                 ) : null}
-                <p className="whitespace-pre-wrap text-[16.5px] leading-relaxed">{message.body}</p>
+                <p className="whitespace-pre-wrap break-words text-[16.5px] leading-relaxed">
+                  {message.body}
+                </p>
               </div>
               <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.1em] text-ink-faint">
                 {name}
@@ -235,7 +237,7 @@ export function ChatPanel({ requestId }: { requestId: string }) {
               type="button"
               onClick={() => setPhoto(null)}
               aria-label="Remove the attached photo"
-              className="flex h-6 w-6 shrink-0 items-center justify-center border-2 border-ink/25 text-ink-soft hover:border-ink hover:text-ink"
+              className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-ink/25 text-ink-soft hover:border-ink hover:text-ink"
             >
               <X aria-hidden className="h-3 w-3" strokeWidth={3} />
             </button>
