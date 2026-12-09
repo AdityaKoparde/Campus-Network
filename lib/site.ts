@@ -5,7 +5,13 @@
 export const SITE = {
   name: "Campus Network",
   tagline: "Every doubt has a classmate who has already solved it.",
+  bugEmail: "adityakoparde001@gmail.com",
 };
+
+/** Opens the reader's mail app with a bug report ready to send. */
+export const BUG_MAILTO = `mailto:${SITE.bugEmail}?subject=${encodeURIComponent(
+  `${SITE.name} — bug report`,
+)}`;
 
 /** The campus this board was built for. */
 export const CAMPUS = {
