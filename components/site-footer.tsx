@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CAMPUS, COLLEGES, SITE } from "@/lib/site";
+import { BUG_MAILTO, CAMPUS, COLLEGES, SITE } from "@/lib/site";
 import { useStore } from "@/lib/store";
 
 export function SiteFooter() {
@@ -52,7 +52,15 @@ export function SiteFooter() {
       <div className="border-t border-paper/20">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 font-mono text-[12px] uppercase tracking-[0.14em] text-paper/45">
           <span>{SITE.name} — built for {CAMPUS.short}</span>
-          <span>Deadline clocks run on IST</span>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href={BUG_MAILTO}
+              className="py-1 text-paper/60 underline decoration-dotted underline-offset-4 hover:text-highlight"
+            >
+              Report a bug
+            </a>
+            <span>Deadline clocks run on IST</span>
+          </span>
         </div>
       </div>
     </footer>
