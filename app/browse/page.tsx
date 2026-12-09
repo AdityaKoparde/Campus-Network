@@ -133,7 +133,7 @@ function BoardScreen() {
       </div>
 
       <Sheet className="mt-8 px-4 py-4 sm:px-5">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Field label="reading" htmlFor="filter-side">
             <div className="flex">
               {(
@@ -248,7 +248,7 @@ function BoardScreen() {
           ) : (
             <Link
               href="/signin"
-              className="font-mono text-[12.5px] uppercase tracking-[0.11em] text-ink-soft hover:text-ink"
+              className="inline-flex min-h-10 items-center font-mono text-[12.5px] uppercase tracking-[0.11em] text-ink-soft hover:text-ink"
             >
               sign in to save searches
             </Link>
@@ -285,7 +285,7 @@ function BoardScreen() {
             {mySearches.map((search) => (
               <span
                 key={search.id}
-                className="inline-flex items-center gap-2 border-2 border-ink/25 px-2 py-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft"
+                className="inline-flex items-center gap-2 border-2 border-ink/25 px-2 py-1.5 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft"
               >
                 <button
                   type="button"
