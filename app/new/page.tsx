@@ -207,7 +207,7 @@ export default function NewRequestPage() {
             </div>
           </Field>
 
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Field label="course" htmlFor="course" required>
               <Select id="course" value={courseCode} onChange={(event) => setCourseCode(event.target.value)}>
                 <option value="">pick the course</option>
