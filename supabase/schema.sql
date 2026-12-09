@@ -322,12 +322,17 @@ revoke all on public.students, public.courses, public.requests, public.claims,
   public.messages, public.reviews, public.saved_searches, public.notifications
   from anon;
 
--- Email is a private record, not board data.
-revoke select (email) on public.students from authenticated;
-
--- A UPI ID is payment data: only its owner and the two people on an accepted
--- ticket can read it, through public.student_upi() below.
-revoke select (upi_id) on public.students from authenticated;
+-- Email and UPI ID are private records, not board data.
+--
+-- A column-level REVOKE is silently ignored while the table-level SELECT grant
+-- is still held, so the table grant is replaced with an explicit column grant
+-- instead. RLS still decides which student rows are visible; this decides which
+-- columns travel with them. INSERT/UPDATE/DELETE grants are untouched, and
+-- public.student_upi() is SECURITY DEFINER, so it keeps reading upi_id for the
+-- owner and the other side of an accepted ticket.
+revoke select on public.students from authenticated;
+grant select (id, handle, name, college, bio, can_help, studies, created_at)
+  on public.students to authenticated;
 
 drop policy if exists "students read" on public.students;
 create policy "students read" on public.students
