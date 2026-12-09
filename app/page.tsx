@@ -318,7 +318,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/browse"
-            className="flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.12em] text-ink-soft hover:text-ink"
+            className="flex min-h-10 items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.12em] text-ink-soft hover:text-ink"
           >
             All {open.length} doubts
             <ArrowRight aria-hidden className="h-3 w-3" strokeWidth={2.5} />
